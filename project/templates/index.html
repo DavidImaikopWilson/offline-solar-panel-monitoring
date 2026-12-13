@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Offline Solar Panel Monitoring</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Offline Solar Panel Monitoring</h1>
+    <p class="subtitle">Prevention over cure local-only demo for proactive maintenance</p>
+  </header>
+
+  <main>
+    <section id="legend" class="card">
+      <h2>Status Legend</h2>
+      <div class="legend-items">
+        <div class="legend-item"><span class="dot green"></span> <strong>Normal</strong>- Operating within expected parameters</div>
+        <div class="legend-item"><span class="dot yellow"></span> <strong>Warning</strong>- Intervene before failure (preventive)</div>
+        <div class="legend-item"><span class="dot red"></span> <strong>Fault</strong>- Immediate attention required</div>
+      </div>
+      <div class="actions">
+        <a class="btn" id="exportCsv" href="/export/csv">Export CSV</a>
+      </div>
+    </section>
+
+    <section id="panels" class="grid">
+      <!-- Panel cards inserted by JS -->
+    </section>
+
+    <section id="future" class="card">
+      <h2>Future Components (placeholders)</h2>
+      <div class="future-grid">
+        <div class="future-item">Inverter (placeholder)</div>
+        <div class="future-item">Battery (placeholder)</div>
+      </div>
+      <p class="muted">These are intentionally non-functional placeholders for future work.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>Local demo • All data stored in local SQLite • Auto-refresh every few seconds</small>
+  </footer>
+  <footer class="signature">
+    <small>Signed: Imaikop Wilson David</small>
+  </footer>
+
+  <script>
+    // Pass panel list from server to client
+    const PANELS = JSON.parse('{{ panels|tojson }}');
+  </script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
